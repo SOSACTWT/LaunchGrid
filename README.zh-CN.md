@@ -4,7 +4,7 @@
 
 LaunchGrid 是一款原生 macOS 应用启动台，重现经典的 Launchpad 体验。你可以全屏浏览应用、按名称或拼音搜索，也可以恢复旧启动台的文件夹和分页。
 
-**[下载最新版 LaunchGrid（DMG）](https://github.com/SOSACTWT/LaunchGrid/releases/latest/download/LaunchGrid-arm64.dmg)** · [最新版说明](https://github.com/SOSACTWT/LaunchGrid/releases/latest)
+**[下载最新版 LaunchGrid（DMG）](https://github.com/SOSACTWT/LaunchGrid/releases/download/v1.0.1/LaunchGrid-1.0.1-arm64.dmg)** · [最新版说明](https://github.com/SOSACTWT/LaunchGrid/releases/latest)
 
 此安装包适用于搭载 Apple 芯片、运行 macOS 13 或更高版本的 Mac。应用界面为简体中文。
 

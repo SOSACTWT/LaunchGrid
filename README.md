@@ -4,7 +4,7 @@
 
 LaunchGrid brings the classic Launchpad experience back to macOS. Browse apps in a full-screen grid, search by name, and restore your old folders and pages.
 
-**[Download the latest LaunchGrid DMG](https://github.com/SOSACTWT/LaunchGrid/releases/latest/download/LaunchGrid-arm64.dmg)** · [Release notes](https://github.com/SOSACTWT/LaunchGrid/releases/latest)
+**[Download the latest LaunchGrid DMG](https://github.com/SOSACTWT/LaunchGrid/releases/download/v1.0.1/LaunchGrid-1.0.1-arm64.dmg)** · [Release notes](https://github.com/SOSACTWT/LaunchGrid/releases/latest)
 
 This download is for Macs with Apple silicon running macOS 13 or later.
 
