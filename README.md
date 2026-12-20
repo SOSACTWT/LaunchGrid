@@ -4,9 +4,11 @@
 
 LaunchGrid brings the classic Launchpad experience back to macOS. Browse apps in a full-screen grid, search by name, and restore your old folders and pages.
 
-## Get started
+**[Download LaunchGrid 1.0.1 (DMG)](https://github.com/SOSACTWT/LaunchGrid/releases/download/v1.0.1/LaunchGrid-1.0.1-arm64.dmg)** · [Latest release notes](https://github.com/SOSACTWT/LaunchGrid/releases/latest)
 
-LaunchGrid requires **macOS 13 or later**. The disk image is for Macs with Apple silicon.
+This download is for Macs with Apple silicon running macOS 13 or later.
+
+## Get started
 
 1. Open the disk image, drag **LaunchGrid** to the **Applications** folder, then open it from there.
 2. Press **Control–Option–Space bar** (⌃⌥Space) to show or hide the grid. LaunchGrid keeps running when you hide it.
