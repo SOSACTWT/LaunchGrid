@@ -4,15 +4,28 @@
 
 LaunchGrid brings the classic Launchpad experience back to macOS. Browse apps in a full-screen grid, search by name, and restore your old folders and pages.
 
-**[Download the latest LaunchGrid DMG](https://github.com/SOSACTWT/LaunchGrid/releases/download/v1.0.1/LaunchGrid-1.0.1-arm64.dmg)** · [Release notes](https://github.com/SOSACTWT/LaunchGrid/releases/latest)
+**[Download the latest LaunchGrid DMG](https://github.com/SOSACTWT/LaunchGrid/releases/download/v1.0.1/LaunchGrid-1.0.1-arm64-with-guide.dmg)** · [First launch guide (PDF)](output/pdf/LaunchGrid-First-Open.pdf) · [Release notes](https://github.com/SOSACTWT/LaunchGrid/releases/latest)
 
 This download is for Macs with Apple silicon running macOS 13 or later.
 
+## Install and open LaunchGrid
+
+Open the disk image, drag **LaunchGrid** to **Applications**, then double-click it in that folder.
+
+This release hasn’t been notarized by Apple. If macOS says it can’t verify LaunchGrid, click **Done**.
+
+Continue only if you’re sure the download came from this project’s GitHub Releases page and hasn’t been modified.
+
+1. Open the Apple menu and choose **System Settings** → **Privacy & Security**.
+2. Scroll down to **Security**. Find the message about LaunchGrid and click **Open Anyway**. If you see **Open** first, click it to reveal **Open Anyway**.
+3. Confirm that you want to open LaunchGrid and authenticate if prompted. You can usually double-click the app to open it from then on.
+
+**Can’t find Open Anyway?** The button appears for about an hour after you try to open the app. Try opening LaunchGrid from Applications again, then return to Settings. [See Apple’s instructions](https://support.apple.com/guide/mac-help/mh40616/mac)
+
 ## Get started
 
-1. Open the disk image, drag **LaunchGrid** to the **Applications** folder, then open it from there.
-2. Click the grid icon in the menu bar. Press the shortcut shown next to the first item to open or close the grid.
-3. To use the Dock, drag LaunchGrid from Applications to the Dock. Click its icon once to show the grid and again to hide it.
+1. Click the grid icon in the menu bar. Press the shortcut shown next to the first item to open or close the grid.
+2. To use the Dock, drag LaunchGrid from Applications to the Dock. Click its icon once to show the grid and again to hide it.
 
 LaunchGrid keeps running when you hide the grid. Use the menu bar icon to scan for apps, change the shortcut and gestures, restore a layout, or quit.
 

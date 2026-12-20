@@ -43,7 +43,10 @@ jobs:
               raise SystemExit(f"Unexpected release tag: {tag}")
 
           # A release can also contain archived installers for older versions.
-          name = f"LaunchGrid-{tag.removeprefix('v')}-arm64.dmg"
+          stem = f"LaunchGrid-{tag.removeprefix('v')}-arm64"
+          guided = f"{stem}-with-guide.dmg"
+          name = guided if any(a["name"] == guided and a["state"] == "uploaded"
+                               for a in release["assets"]) else f"{stem}.dmg"
           base = f"https://github.com/{repo}/releases"
           url = f"{base}/download/{tag}/{name}"
           assets = [a for a in release["assets"] if a["name"] == name]
@@ -54,7 +57,7 @@ jobs:
           # Match only the installer URL, leaving localized labels and release notes alone.
           link = re.compile(
               r"(?<=\]\()" + re.escape(base)
-              + r"/(?:latest/download|download/v?[0-9.]+)/LaunchGrid(?:-[0-9.]+)?-arm64\.dmg(?=\))"
+              + r"/(?:latest/download|download/v?[0-9.]+)/LaunchGrid(?:-[0-9.]+)?-arm64(?:-with-guide)?\.dmg(?=\))"
           )
           updates = {}
           for path in (Path("README.md"), Path("README.zh-CN.md")):

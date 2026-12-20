@@ -4,15 +4,28 @@
 
 LaunchGrid 是一款原生 macOS 应用启动台，重现经典的 Launchpad 体验。你可以全屏浏览应用、按名称或拼音搜索，也可以恢复旧启动台的文件夹和分页。
 
-**[下载最新版 LaunchGrid（DMG）](https://github.com/SOSACTWT/LaunchGrid/releases/download/v1.0.1/LaunchGrid-1.0.1-arm64.dmg)** · [最新版说明](https://github.com/SOSACTWT/LaunchGrid/releases/latest)
+**[下载最新版 LaunchGrid（DMG）](https://github.com/SOSACTWT/LaunchGrid/releases/download/v1.0.1/LaunchGrid-1.0.1-arm64-with-guide.dmg)** · [首次打开图文指南（PDF）](output/pdf/LaunchGrid-First-Open.pdf) · [最新版说明](https://github.com/SOSACTWT/LaunchGrid/releases/latest)
 
 此安装包适用于搭载 Apple 芯片、运行 macOS 13 或更高版本的 Mac。应用界面为简体中文。
 
+## 安装与首次打开
+
+打开 DMG，将 **LaunchGrid** 拖到“应用程序”文件夹，再从该文件夹双击打开。
+
+当前版本未经 Apple 公证。如果 macOS 提示无法验证 LaunchGrid，请点 **“完成”**。
+
+仅在确认安装包来自本项目的 GitHub 发布页且未被篡改后，才继续操作。
+
+1. 打开苹果菜单 → **系统设置** → **隐私与安全性**（部分版本称为“隐私与安全”）。
+2. 向下滚动到 **“安全性”**，找到 LaunchGrid 的拦截提示，点 **“仍要打开”**。如果只看到“打开”，点按后再选“仍要打开”。
+3. 在弹窗中确认打开 LaunchGrid，按提示验证身份。以后通常可以直接双击打开。
+
+**找不到“仍要打开”？** 这个按钮只在尝试打开后约一小时内显示。请从“应用程序”再次打开 LaunchGrid，然后返回设置查看。[查看 Apple 的操作说明](https://support.apple.com/zh-cn/guide/mac-help/mh40616/mac)
+
 ## 快速上手
 
-1. 打开 DMG，将 **LaunchGrid** 拖到“应用程序”，再从那里启动。
-2. 点击菜单栏的九宫格图标，按“显示启动台”旁标出的快捷键即可展开或收起启动台。
-3. 也可以将 LaunchGrid 从“应用程序”拖到程序坞。点一下图标展开，再点一下收起。
+1. 点击菜单栏的九宫格图标，按“显示启动台”旁标出的快捷键即可展开或收起启动台。
+2. 也可以将 LaunchGrid 从“应用程序”拖到程序坞。点一下图标展开，再点一下收起。
 
 收起启动台后，LaunchGrid 仍在后台运行。通过菜单栏图标可重新扫描应用、设置快捷操作、恢复布局或退出。
 
