@@ -1,0 +1,55 @@
+name: Publish the latest DMG
+
+on:
+  release:
+    types: [published, released, edited]
+  workflow_dispatch:
+  # Populate the current release when this workflow is installed or updated.
+  push:
+    branches: [main]
+    paths: [.github/workflows/latest-dmg.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: latest-dmg
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      GH_REPO: ${{ github.repository }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - name: Copy the latest release's versioned installer to a stable filename
+        shell: bash
+        run: |
+          set -euo pipefail
+          # A release may include older installers. Match the exact tagged version.
+          release=$(gh api "repos/$GH_REPO/releases/latest")
+          tag=$(jq -er '.tag_name' <<< "$release")
+          [[ "$tag" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Unexpected version tag: $tag"; exit 1; }
+          source="LaunchGrid-${tag#v}-arm64.dmg"
+          stable="LaunchGrid-arm64.dmg"
+          digest() {
+            jq -r --arg name "$1" '.assets[] | select(.name == $name and .state == "uploaded") | .digest' <<< "$release"
+          }
+
+          expected=$(digest "$source")
+          if [[ ! "$expected" =~ ^sha256:[0-9a-f]{64}$ ]]; then
+            echo "::error::Attach $source to $tag, then run this workflow again."
+            exit 1
+          fi
+          if [[ "$(digest "$stable")" == "$expected" ]]; then
+            echo "$stable already matches $source."
+            exit 0
+          fi
+
+          gh release download "$tag" --pattern "$source" --output "$stable"
+          echo "${expected#sha256:}  $stable" | sha256sum -c -
+          gh release upload "$tag" "$stable" --clobber
+          release=$(gh api "repos/$GH_REPO/releases/tags/$tag")
+          [[ "$(digest "$stable")" == "$expected" ]]
