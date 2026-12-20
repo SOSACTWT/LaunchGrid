@@ -4,15 +4,17 @@
 
 LaunchGrid 是一款原生 macOS 应用启动台，重现经典的 Launchpad 体验。你可以全屏浏览应用、按名称或拼音搜索，也可以恢复旧启动台的文件夹和分页。
 
-**[下载 LaunchGrid 1.0.1（DMG）](https://github.com/SOSACTWT/LaunchGrid/releases/download/v1.0.1/LaunchGrid-1.0.1-arm64.dmg)** · [最新版说明](https://github.com/SOSACTWT/LaunchGrid/releases/latest)
+**[下载最新版 LaunchGrid（DMG）](https://github.com/SOSACTWT/LaunchGrid/releases/latest/download/LaunchGrid-arm64.dmg)** · [最新版说明](https://github.com/SOSACTWT/LaunchGrid/releases/latest)
 
 此安装包适用于搭载 Apple 芯片、运行 macOS 13 或更高版本的 Mac。应用界面为简体中文。
 
 ## 快速上手
 
 1. 打开 DMG，将 **LaunchGrid** 拖到“应用程序”，再从那里启动。
-2. 按 **⌃⌥空格**（Control + Option + 空格）展开或收起启动台。也可以将 LaunchGrid 固定到程序坞，点一下图标展开，再点一下收起。
-3. 点菜单栏九宫格图标，可重新扫描应用、设置快捷操作、恢复布局或退出。收起启动台后，LaunchGrid 仍在后台运行。
+2. 点击菜单栏的九宫格图标，按“显示启动台”旁标出的快捷键即可展开或收起启动台。
+3. 也可以将 LaunchGrid 从“应用程序”拖到程序坞。点一下图标展开，再点一下收起。
+
+收起启动台后，LaunchGrid 仍在后台运行。通过菜单栏图标可重新扫描应用、设置快捷操作、恢复布局或退出。
 
 ## 界面设计
 
@@ -44,17 +46,19 @@ LaunchGrid 是一款原生 macOS 应用启动台，重现经典的 Launchpad 体
 
 当前布局 `layout.json` 和备份 `layout-before-restore.json` 都保存在 `~/Library/Application Support/LaunchGrid/`。
 
-## 可选的快捷键与四指手势
+## 快捷键与四指手势
 
-点菜单栏九宫格 → **接管原生快捷操作**，即可同时启用快捷键和手势。全新安装时默认关闭，之后会记住你的选择。
+点击菜单栏的九宫格图标，选择“**接管原生快捷操作**”即可切换。同一时间只有一组快捷键生效。
 
-| 操作 | 效果 |
+| 接管状态 | 如何展开或收起启动台 |
 | --- | --- |
-| ⌘↩（Command + 回车） | 替代 ⌃⌥空格，展开或收起 LaunchGrid。其他应用可能无法再使用 ⌘↩。 |
-| 拇指和另外三指捏合 | 展开 LaunchGrid。 |
-| 四指张开 | 收起 LaunchGrid。 |
+| 关闭（无勾选） | 按 **⌃⌥空格**（Control + Option + 空格）。 |
+| 已接管（✓） | 按 **⌘↩**（Command + 回车）。在兼容的触控板上，用拇指和另外三指捏合可展开，张开可收起。 |
+| 接管失败（–） | 查看“显示启动台”旁是否有备用快捷键，也可以直接点击该菜单项展开启动台。 |
 
-接管期间，LaunchGrid 会暂时接替系统“显示 App”的快捷键，并暂停四指触发的“显示 App”和“显示桌面”。此时系统设置中的快捷键可能显示为关闭。
+LaunchGrid 会记住你的选择。重新安装时，如果原有偏好设置仍在，就会沿用之前的选择。未保存过偏好设置时，首次启动默认不接管。
+
+接管期间，其他应用可能无法使用 ⌘↩。系统“显示 App”的快捷键可能显示为关闭，原生的四指“显示 App”和“显示桌面”手势会暂停。
 
 关闭接管或退出后，LaunchGrid 会恢复原生操作。强退或崩溃时由辅助进程负责恢复。若两个进程同时终止，需在本次登录期间再次启动 LaunchGrid 才能重试恢复。
 

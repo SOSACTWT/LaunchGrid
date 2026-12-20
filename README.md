@@ -4,17 +4,17 @@
 
 LaunchGrid brings the classic Launchpad experience back to macOS. Browse apps in a full-screen grid, search by name, and restore your old folders and pages.
 
-**[Download LaunchGrid 1.0.1 (DMG)](https://github.com/SOSACTWT/LaunchGrid/releases/download/v1.0.1/LaunchGrid-1.0.1-arm64.dmg)** · [Latest release notes](https://github.com/SOSACTWT/LaunchGrid/releases/latest)
+**[Download the latest LaunchGrid DMG](https://github.com/SOSACTWT/LaunchGrid/releases/latest/download/LaunchGrid-arm64.dmg)** · [Release notes](https://github.com/SOSACTWT/LaunchGrid/releases/latest)
 
 This download is for Macs with Apple silicon running macOS 13 or later.
 
 ## Get started
 
 1. Open the disk image, drag **LaunchGrid** to the **Applications** folder, then open it from there.
-2. Press **Control–Option–Space bar** (⌃⌥Space) to show or hide the grid. LaunchGrid keeps running when you hide it.
+2. Click the grid icon in the menu bar. Press the shortcut shown next to the first item to open or close the grid.
 3. To use the Dock, drag LaunchGrid from Applications to the Dock. Click its icon once to show the grid and again to hide it.
 
-Click the grid icon in the menu bar to scan for apps, change the shortcut and gestures, restore a layout, or quit LaunchGrid.
+LaunchGrid keeps running when you hide the grid. Use the menu bar icon to scan for apps, change the shortcut and gestures, restore a layout, or quit.
 
 ## Design
 
@@ -48,17 +48,19 @@ LaunchGrid keeps the app order and page breaks inside folders. It skips missing 
 
 To restore the last backup, click the grid icon in the menu bar and choose the item just below the one marked ⇧⌘R. LaunchGrid saves your layout (`layout.json`) and one backup (`layout-before-restore.json`) in `~/Library/Application Support/LaunchGrid/`.
 
-## Use Command-Return and four-finger gestures
+## Keyboard shortcuts and four-finger gestures
 
-To enable the shortcut and gestures together, click the grid icon in the menu bar, choose the second item, then confirm your choice. The option is off by default. LaunchGrid remembers this setting between launches.
+Click the grid icon in the menu bar and choose the second item to turn on Command-Return and four-finger gestures together. Only one keyboard shortcut is active at a time.
 
-| Input | Action |
+| Menu status | How to show or hide the grid |
 | --- | --- |
-| Press Command-Return (⌘↩) | Show or hide the grid instead of using ⌃⌥Space. |
-| Pinch with your thumb and three fingers | Show the grid. |
-| Spread your thumb and three fingers apart | Hide the grid. |
+| Off (no checkmark) | Press **Control–Option–Space bar** (⌃⌥Space). |
+| On (✓) | Press **Command-Return** (⌘↩). On a compatible trackpad, pinch with your thumb and three fingers to open the grid or spread them apart to close it. |
+| Unavailable (–) | LaunchGrid couldn’t take over Command-Return. Check the first menu item for a fallback shortcut or click it to open the grid. |
 
-While this option is on, other apps may no longer respond to Command-Return. You can check the corresponding controls in **System Settings** on macOS 27.
+LaunchGrid remembers your choice, even after a reinstall if your preferences are still on your Mac. With no saved preferences, it starts with this option off.
+
+While LaunchGrid uses Command-Return, other apps may no longer respond to it. You can check the corresponding controls in **System Settings** on macOS 27.
 
 - **Keyboard > Keyboard Shortcuts… > Spotlight > Show Apps** — If you’ve assigned Command-Return to Show Apps, the shortcut may appear turned off while LaunchGrid is running.
 - **Trackpad > More Gestures** — On a compatible trackpad, LaunchGrid temporarily takes over the **Apps** (pinch) and **Show Desktop** (spread) gestures.
