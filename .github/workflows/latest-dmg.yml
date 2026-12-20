@@ -1,10 +1,10 @@
-name: Publish the latest DMG
+name: Update README download links
 
 on:
   release:
-    types: [published, released, edited]
+    types: [published, released, edited, unpublished, deleted]
   workflow_dispatch:
-  # Populate the current release when this workflow is installed or updated.
+  # Also sync on installation. A README-only commit won't trigger another run.
   push:
     branches: [main]
     paths: [.github/workflows/latest-dmg.yml]
@@ -17,39 +17,68 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  publish:
+  update:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    env:
-      GH_REPO: ${{ github.repository }}
-      GH_TOKEN: ${{ github.token }}
+    timeout-minutes: 5
     steps:
-      - name: Copy the latest release's versioned installer to a stable filename
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+
+      - name: Point both READMEs at the latest published installer
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: python
+        run: |
+          import json
+          import os
+          import re
+          import subprocess
+          from pathlib import Path
+
+          repo = os.environ["GITHUB_REPOSITORY"]
+          release = json.loads(subprocess.check_output(["gh", "api", f"repos/{repo}/releases/latest"]))
+          tag = release["tag_name"]
+          if not re.fullmatch(r"v?[0-9]+\.[0-9]+\.[0-9]+", tag):
+              raise SystemExit(f"Unexpected release tag: {tag}")
+
+          # A release can also contain archived installers for older versions.
+          name = f"LaunchGrid-{tag.removeprefix('v')}-arm64.dmg"
+          base = f"https://github.com/{repo}/releases"
+          url = f"{base}/download/{tag}/{name}"
+          assets = [a for a in release["assets"] if a["name"] == name]
+          if (len(assets) != 1 or assets[0]["state"] != "uploaded"
+                  or assets[0]["size"] <= 0 or assets[0]["browser_download_url"] != url):
+              raise SystemExit(f"Attach {name} to {tag}, then run this workflow again.")
+
+          # Match only the installer URL, leaving localized labels and release notes alone.
+          link = re.compile(
+              r"(?<=\]\()" + re.escape(base)
+              + r"/(?:latest/download|download/v?[0-9.]+)/LaunchGrid(?:-[0-9.]+)?-arm64\.dmg(?=\))"
+          )
+          updates = {}
+          for path in (Path("README.md"), Path("README.zh-CN.md")):
+              text, count = link.subn(url, path.read_text(encoding="utf-8"))
+              if count != 1:
+                  raise SystemExit(f"Expected one DMG link in {path}, found {count}")
+              updates[path] = text
+          for path, text in updates.items():
+              path.write_text(text, encoding="utf-8")
+          print(f"Selected {url}")
+
+      - name: Commit the download links if they changed
+        env:
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
         shell: bash
         run: |
           set -euo pipefail
-          # A release may include older installers. Match the exact tagged version.
-          release=$(gh api "repos/$GH_REPO/releases/latest")
-          tag=$(jq -er '.tag_name' <<< "$release")
-          [[ "$tag" =~ ^v?[0-9]+\.[0-9]+\.[0-9]+$ ]] || { echo "Unexpected version tag: $tag"; exit 1; }
-          source="LaunchGrid-${tag#v}-arm64.dmg"
-          stable="LaunchGrid-arm64.dmg"
-          digest() {
-            jq -r --arg name "$1" '.assets[] | select(.name == $name and .state == "uploaded") | .digest' <<< "$release"
-          }
-
-          expected=$(digest "$source")
-          if [[ ! "$expected" =~ ^sha256:[0-9a-f]{64}$ ]]; then
-            echo "::error::Attach $source to $tag, then run this workflow again."
-            exit 1
-          fi
-          if [[ "$(digest "$stable")" == "$expected" ]]; then
-            echo "$stable already matches $source."
+          git add -- README.md README.zh-CN.md
+          if git diff --cached --quiet; then
+            echo "Both download links are current."
             exit 0
           fi
-
-          gh release download "$tag" --pattern "$source" --output "$stable"
-          echo "${expected#sha256:}  $stable" | sha256sum -c -
-          gh release upload "$tag" "$stable" --clobber
-          release=$(gh api "repos/$GH_REPO/releases/tags/$tag")
-          [[ "$(digest "$stable")" == "$expected" ]]
+          git diff --cached --check
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Update README links to the latest LaunchGrid DMG"
+          git push origin "HEAD:refs/heads/$DEFAULT_BRANCH"
