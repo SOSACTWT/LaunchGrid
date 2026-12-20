@@ -2,7 +2,7 @@
 
 **English** · [Simplified Chinese](README.zh-CN.md)
 
-LaunchGrid is a native Mac app inspired by Launchpad in macOS 15. Browse apps in a full-screen grid, search by name, and restore your old folders and pages.
+LaunchGrid brings the classic Launchpad experience back to macOS. Browse apps in a full-screen grid, search by name, and restore your old folders and pages.
 
 ## Get started
 
