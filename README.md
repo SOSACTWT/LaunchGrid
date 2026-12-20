@@ -1,0 +1,78 @@
+# LaunchGrid
+
+**English** · [Simplified Chinese](README.zh-CN.md)
+
+LaunchGrid is a native Mac app inspired by Launchpad in macOS 15. Browse apps in a full-screen grid, search by name, and restore your old folders and pages.
+
+## Get started
+
+LaunchGrid requires **macOS 13 or later**. The disk image is for Macs with Apple silicon.
+
+1. Open the disk image, drag **LaunchGrid** to the **Applications** folder, then open it from there.
+2. Press **Control–Option–Space bar** (⌃⌥Space) to show or hide the grid. LaunchGrid keeps running when you hide it.
+3. To use the Dock, drag LaunchGrid from Applications to the Dock. Click its icon once to show the grid and again to hide it.
+
+Click the grid icon in the menu bar to scan for apps, change the shortcut and gestures, restore a layout, or quit LaunchGrid.
+
+## Design
+
+- LaunchGrid opens on **the display with the pointer**. It blurs the wallpaper without capturing your windows.
+- Each page has **7 columns and 5 rows**, even inside folders. Icons scale to fit the display, and folders expand from their icons.
+- **Pages move with your fingers.** The speed and distance of your swipe determine whether the next page slides into place or the current page snaps back. LaunchGrid respects the **Reduce motion** setting in macOS.
+
+## Find and organize apps
+
+| To | Do this |
+| --- | --- |
+| Find an app | Type part of its name, such as `saf` for Safari. Use the arrow keys or Tab to select a result, then press Return to open it. |
+| Change pages | Swipe left or right with two fingers, use the scroll wheel, click a dot at the bottom of the screen, or press ⌘← or ⌘→. |
+| Move an app | Drag it between two icons. Pause at the edge of the screen to change pages or at the right edge of the last page to create a new one. |
+| Create a folder | Drag one app onto another. Click the folder name to rename it. |
+| Move an app into or out of a folder | Hold the app over a folder until it opens, then drop it into place. Drag it outside the folder to move it back to the grid. |
+| Add an app to the Dock | Drag its icon to the apps section of the Dock while the Dock is visible. |
+| Cancel or undo a change | Press Esc to cancel a drag or go back one level. Press ⌘Z in the grid to undo up to 30 layout changes. |
+
+**Deleting an app moves it to the Trash.** Hold down the Option key or click and hold an app icon. Click the delete button (×) if it appears. Command-Z only undoes layout changes. To recover the app, open the Trash in the Finder, select the app, then choose **File > Put Back**.
+
+## Restore your Launchpad layout
+
+If your Mac still has its Launchpad database, LaunchGrid can import a copy without changing the original.
+
+1. Open the grid and press **Shift-Command-R** (⇧⌘R).
+2. Review your pages, folders, and any apps LaunchGrid couldn’t match.
+3. Confirm the import. LaunchGrid backs up your current layout before applying the new one.
+
+LaunchGrid keeps the app order and page breaks inside folders. It skips missing apps, splits pages with more than 35 items, and adds new apps on separate pages.
+
+To restore the last backup, click the grid icon in the menu bar and choose the item just below the one marked ⇧⌘R. LaunchGrid saves your layout (`layout.json`) and one backup (`layout-before-restore.json`) in `~/Library/Application Support/LaunchGrid/`.
+
+## Use Command-Return and four-finger gestures
+
+To enable the shortcut and gestures together, click the grid icon in the menu bar, choose the second item, then confirm your choice. The option is off by default. LaunchGrid remembers this setting between launches.
+
+| Input | Action |
+| --- | --- |
+| Press Command-Return (⌘↩) | Show or hide the grid instead of using ⌃⌥Space. |
+| Pinch with your thumb and three fingers | Show the grid. |
+| Spread your thumb and three fingers apart | Hide the grid. |
+
+While this option is on, other apps may no longer respond to Command-Return. You can check the corresponding controls in **System Settings** on macOS 27.
+
+- **Keyboard > Keyboard Shortcuts… > Spotlight > Show Apps** — If you’ve assigned Command-Return to Show Apps, the shortcut may appear turned off while LaunchGrid is running.
+- **Trackpad > More Gestures** — On a compatible trackpad, LaunchGrid temporarily takes over the **Apps** (pinch) and **Show Desktop** (spread) gestures.
+
+Turn the option off or quit LaunchGrid to restore the system controls. If LaunchGrid crashes or you force quit it, a helper restores them. If both processes stop at once, LaunchGrid retries when you reopen it during the same login session.
+
+These controls use private macOS APIs and may stop working after a system update. LaunchGrid processes touches locally without saving or uploading them.
+
+## Build from source
+
+LaunchGrid uses Swift and AppKit with no third-party dependencies. In a macOS desktop session, run these commands from the project directory.
+
+```sh
+swift test
+./build.sh
+open dist/LaunchGrid.app
+```
+
+The build script uses ad hoc signing for local use. The app is not notarized.
