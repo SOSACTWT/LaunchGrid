@@ -80,3 +80,11 @@ open dist/LaunchGrid.app
 ```
 
 The build script uses ad hoc signing for local use. The app is not notarized.
+
+## License
+
+Copyright © 2026 [SOSACTWT](https://github.com/SOSACTWT). LaunchGrid is licensed under the [GNU General Public License, version 3 only](LICENSE) (`GPL-3.0-only`).
+
+You may use, modify, and redistribute LaunchGrid, including for a fee. If you distribute a modified version, you must license it under GPLv3. If you distribute binaries, you must make the corresponding source code available to recipients as the license requires.
+
+The license grants no trademark rights in the LaunchGrid name, logo, or app icon.

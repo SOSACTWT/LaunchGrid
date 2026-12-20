@@ -75,3 +75,11 @@ open dist/LaunchGrid.app
 ```
 
 脚本会为当前 Mac 构建应用并进行本地临时签名，未做公证。
+
+## 许可协议
+
+版权所有 © 2026 [SOSACTWT](https://github.com/SOSACTWT)。LaunchGrid 采用 [GNU 通用公共许可证第 3 版](LICENSE)，仅适用该版本（`GPL-3.0-only`）。
+
+你可以使用、修改和再分发 LaunchGrid，也可以收费分发。分发修改版时，须按 GPLv3 授权。分发应用安装包等二进制文件时，须按协议要求向接收者提供对应源码或获取源码的方式。
+
+本协议不授予 LaunchGrid 名称、标志或应用图标的商标权。

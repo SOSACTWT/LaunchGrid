@@ -12,6 +12,7 @@ install -m 755 "$bin/LaunchGridRecovery" "$app/Contents/Helpers/LaunchGridRecove
 codesign --force --sign - "$app/Contents/Helpers/LaunchGridRecovery"
 install -m 644 Packaging/Info.plist "$app/Contents/Info.plist"
 install -m 644 Packaging/LaunchGrid.icns "$app/Contents/Resources/LaunchGrid.icns"
+install -m 644 LICENSE NOTICE "$app/Contents/Resources/"
 plutil -lint "$app/Contents/Info.plist"
 codesign --force --sign - "$app"
 codesign --verify --strict --deep "$app"
